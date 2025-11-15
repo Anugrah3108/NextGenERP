@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NextGenERP
 
-## Getting Started
+Lightweight Next.js starter for building an ERP-like app.
 
-First, run the development server:
+## Quick start — clone and run (PowerShell)
 
-```bash
+Open PowerShell and run:
+
+```powershell
+git clone https://github.com/Anugrah3108/NextGenERP.git
+cd NextGenERP
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Prerequisites
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Node.js v18 or newer (LTS recommended)
+- npm (bundled with Node) — or use yarn/pnpm/bun if you prefer
 
-## Learn More
+To check your Node version:
 
-To learn more about Next.js, take a look at the following resources:
+```powershell
+node -v
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Available scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- npm run dev — start Next.js in development (hot reload)
+- npm run build — build production assets
+- npm run start — run the production build (after `npm run build`)
+- npx tsc --noEmit — run TypeScript typecheck
 
-## Deploy on Vercel
+Use the same commands on macOS/Linux in a POSIX shell (bash/zsh). On Windows PowerShell, the examples above will work as-is.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Notes about this project
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- This project uses the new Next.js App Router (the `app/` directory).
+- Styling uses Tailwind CSS (see `app/globals.css`).
+- Icons include `lucide-react` (used in `app/page.tsx`).
+
+## Environment variables
+
+If this project later requires environment variables, create a `.env.local` file in the repo root and add keys as needed. Do not commit secrets.
+
+## Troubleshooting
+
+- If `npm install` fails, ensure your Node version meets the prereq and that you have an internet connection.
+- If port 3000 is in use, run the dev server with a different port:
+
+```powershell
+PORT=3001 npm run dev
+```
+
+On PowerShell the `PORT=...` pattern works in recent versions; if it doesn't, run with cross-env or specify the port using Next.js config.
+
+## Contributing
+
+Contributions are welcome. Open issues or PRs against the `main` branch. Keep changes small and focused.
+
+---
+
+If you'd like, I can also add a tiny CONTRIBUTING.md, CI workflow, or update package.json scripts (typecheck, lint) to make development smoother.
